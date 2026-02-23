@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SR | Ultimate Portfolio 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Plus+Jakarta+Sans:wght@200;300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ffffff;
+            --accent: #00d2ff;
+            --bg-deep: #000000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 🌌 Dynamic Animated Background */
+        .bg-dynamic {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #000000 0%, #001233 50%, #000000 100%);
+            background-size: 400% 400%;
+            animation: bgShift 12s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 🛰 Navigation */
+        nav {
+            padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; z-index: 1000;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo { font-family: 'Syncopate', sans-serif; font-size: 1.1rem; letter-spacing: 2px; }
+        
+        .lang-btn {
+            background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);
+            color: #fff; padding: 8px 16px; border-radius: 50px;
+            font-weight: 700; cursor: pointer; font-size: 0.7rem; transition: 0.3s;
+        }
+        .lang-btn:hover { background: var(--accent); color: #000; }
+
+        /* 🚀 Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; text-align: center; padding: 100px 5% 40px;
+        }
+
+        /* 💻 Terminal Box */
+        .terminal-box {
+            width: 100%; max-width: 500px;
+            background: rgba(0, 0, 0, 0.8); border-radius: 15px;
+            padding: 20px; margin-bottom: 30px;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+            font-family: 'Courier New', monospace;
+            font-size: 13px; text-align: left; color: var(--accent);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        .hero h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.2rem, 7vw, 5rem);
+            line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(to bottom, #fff, #555);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        /* 🖼️ AI Image Gallery with Scroll Reveal */
+        section { padding: 80px 10%; opacity: 0; transform: translateY(40px); transition: 1s ease-out; }
+        section.visible { opacity: 1; transform: translateY(0); }
+
+        .section-title { font-family: 'Syncopate'; font-size: clamp(1.5rem, 4vw, 2.5rem); margin-bottom: 50px; text-align: center; }
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; margin-top: 50px;
+        }
+
+        .img-card {
+            position: relative;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .img-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: 0.6s ease;
+        }
+
+        .img-card:hover img { filter: grayscale(0%); transform: scale(1.05); }
+
+        .overlay {
+            position: absolute; bottom: 0; left: 0; width: 100%;
+            padding: 25px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            text-align: left;
+        }
+
+        /* 📂 Categories Grid */
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+        .cat-card {
+            background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 40px 30px; border-radius: 25px;
+            transition: 0.4s;
+        }
+        .cat-card:hover { border-color: var(--accent); background: rgba(0, 210, 255, 0.05); transform: translateY(-10px); }
+
+        /* 📱 Mobile Adjustments */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .img-card { height: 300px; }
+            nav { padding: 15px 5%; }
+        }
+
+        footer { padding: 60px 10%; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: #444; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-dynamic"></div>
+
+    <nav>
+        <div class="logo">SR</div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="lBtn">SINHALA</button>
+    </nav>
+
+    <div class="hero">
+        <div class="terminal-box">
+            <div id="typewriter"></div>
+        </div>
+        <p style="color: var(--accent); letter-spacing: 5px; font-weight: 700; margin-bottom: 10px; font-size: 0.8rem;">SR SITHMA RAVIHARA</p>
+        <h1 id="h-title">AI DRIVEN<br>EXCELLENCE</h1>
+        <p id="h-sub" style="color: #888; max-width: 500px;">Expert in Web, Hacking & AI systems. Scroll to see the vision.</p>
+    </div>
+
+    <section id="gallery">
+        <h2 class="section-title" id="t-gallery">AI Generated Visuals</h2>
+        <div class="gallery-grid">
+            <div class="img-card">
+                <img src="https://picsum.photos/id/180/800/1200" alt="Tech">
+                <div class="overlay">
+                    <h3>Digital Vision</h3>
+                    <p>Advanced system rendering.</p>
+                </div>
+            </div>
+            <div class="img-card">
+                <img src="https://picsum.photos/id/160/800/1200" alt="Cyber">
+                <div class="overlay">
+                    <h3>Cyber Security</h3>
+                    <p>Protection protocols.</p>
+                </div>
+            </div>
+            <div class="img-card">
+                <img src="https://picsum.photos/id/192/800/1200" alt="Future">
+                <div class="overlay">
+                    <h3>Future City</h3>
+                    <p>AI's architectural vision.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="expertise">
+        <h2 class="section-title" id="t-exp">CORE EXPERTISE</h2>
+        <div class="cat-grid">
+            <div class="cat-card">
+                <h3>Ethical Hacking</h3>
+                <p>Security auditing and penetration testing.</p>
+            </div>
+            <div class="cat-card">
+                <h3>Web Engineering</h3>
+                <p>Modern, cinematic web applications.</p>
+            </div>
+            <div class="cat-card">
+                <h3>AI Automation</h3>
+                <p>Intelligent systems and media generation.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        srsithma@gmail.com | +94 766 040 785<br>
+        <span style="margin-top: 10px; display: block;">SR SITHMA © 2026 | BUILT FOR EXCELLENCE</span>
+    </footer>
+
+    <script>
+        // ⌨️ Typing Effect
+        const commands = [
+            "> SR_Sithma@Portfolio:~$ execute AI_Gen.sh",
+            "> Generating visuals...",
+            "> Security: [SECURED]",
+            "> Status: OPTIMAL",
+            "> Welcome to the Future."
+        ];
+        let line = 0;
+        function runTerminal() {
+            const box = document.getElementById("typewriter");
+            if(line < commands.length) {
+                const p = document.createElement("p");
+                p.textContent = commands[line];
+                p.style.marginBottom = "5px";
+                box.appendChild(p);
+                line++;
+                setTimeout(runTerminal, 1200);
+            } else {
+                setTimeout(() => { box.innerHTML = ""; line = 0; runTerminal(); }, 4000);
+            }
+        }
+        runTerminal();
+
+        // 🎡 Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+        // 🌍 Language Toggle
+        let isSi = false;
+        function toggleLanguage() {
+            isSi = !isSi;
+            const btn = document.getElementById('lBtn');
+            const hTitle = document.getElementById('h-title');
+            const hSub = document.getElementById('h-sub');
+            const tGallery = document.getElementById('t-gallery');
+            const tExp = document.getElementById('t-exp');
+
+            if(isSi) {
+                btn.innerText = "ENGLISH";
+                hTitle.innerHTML = "තාක්ෂණික<br>විශිෂ්ටත්වය";
+                hSub.innerText = "වෙබ්, හැකින් සහ AI පද්ධති පිළිබඳ විශේෂඥ දැනුම.";
+                tGallery.innerText = "AI නිර්මාණකරණය";
+                tExp.innerText = "ප්‍රධාන විශේෂඥතාවයන්";
+            } else {
+                btn.innerText = "SINHALA";
+                hTitle.innerHTML = "AI DRIVEN<br>EXCELLENCE";
+                hSub.innerText = "Expert in Web, Hacking & AI systems. Scroll to see the vision.";
+                tGallery.innerText = "AI Generated Visuals";
+                tExp.innerText = "CORE EXPERTISE";
+            }
+        }
+    </script>
+</body>
+</html>
